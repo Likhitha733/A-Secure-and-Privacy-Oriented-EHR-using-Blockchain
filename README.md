@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Secure, Privacy-Oriented EHR using Blockchain
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A decentralised Electronic Health Record (EHR) system where patients own their medical records. Records are stored on IPFS, and Ethereum smart contracts control who can create, view and pay against them. Patients, doctors and insurers each have their own portal, and every access needs the patient's permission.
 
-## Available Scripts
+**Stack:** Solidity, Truffle, Ganache, Ethereum, IPFS (Pinata), React, Web3.js, MetaMask, Tailwind CSS
 
-In the project directory, you can run:
+## ✨ Features
 
-### `npm start`
+- **Role-based portals** for patients, doctors and insurers, with registration and MetaMask login
+- **Patient-controlled access:** patients grant or revoke a doctor's permission to create or view their records
+- **EHR creation:** doctors upload a record file to IPFS; only its content hash is stored on-chain
+- **Appointments:** patients book doctor slots; doctors see their schedule
+- **Insurance claims:** patients raise claims, insurers review the linked records, process claims and mark them paid
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🧱 Smart contracts (`src/contracts`)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Contract | What it does |
+|---|---|
+| `PatientRegistry` | Registers patients and stores which doctors may create records for them |
+| `DoctorRegistration` | Registers doctors and looks up their details |
+| `InsurerRegistry` | Registers insurers |
+| `record` | Creates EHR entries (IPFS hashes), grants, revokes and checks view permission |
+| `DoctorAppointment` | Books, lists and removes appointments |
+| `InsuranceClaims` | Creates claims and tracks processed and paid status |
 
-### `npm test`
+Each contract has Truffle tests in `src/test` (25 test cases in total).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Getting started
 
-### `npm run build`
+### Prerequisites
+- Node.js 16 or later and npm
+- [Truffle](https://trufflesuite.com/) and [Ganache](https://trufflesuite.com/ganache/) (local chain on port 7545)
+- MetaMask browser extension connected to Ganache
+- A Pinata account (for IPFS uploads)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Deploy the contracts
+```bash
+cd src
+truffle migrate --reset      # deploys to Ganache at 127.0.0.1:7545
+truffle test                 # optional: run the contract tests
+```
+The compiled contract files land in `src/build/contracts`, which the React app imports.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Configure the app
+Copy `.env.example` to `.env` in the project root and add your own Pinata JWT (and a web3.storage token if you use the record viewer).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Run the React app
+```bash
+npm install
+npm start
+```
+Open http://localhost:3000 and connect MetaMask to the Ganache network.
 
-### `npm run eject`
+## 📁 Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+├── public/              # React static files
+├── src/
+│   ├── components/      # Patient, doctor and insurer pages
+│   ├── contracts/       # Solidity smart contracts
+│   ├── migrations/      # Truffle deployment scripts
+│   ├── test/            # Truffle contract tests
+│   ├── build/contracts/ # Compiled contract ABIs used by the app
+│   ├── CSS/, big_css/   # Styles
+│   ├── BrowseRouter.js  # App routes
+│   └── truffle-config.js
+├── .env.example
+└── package.json
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 👤 Author
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Sai Likhitha Bollu**, [GitHub @Likhitha733](https://github.com/Likhitha733)
