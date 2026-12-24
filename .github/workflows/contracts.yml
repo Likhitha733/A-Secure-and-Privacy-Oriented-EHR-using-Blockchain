@@ -24,4 +24,4 @@ jobs:
       - name: Run contract tests
         run: truffle test --network development
       - name: Benchmark latency and gas
-        run: truffle exec scripts/benchmark.js --network development
+        run: truffle exec scripts/benchmark.js --network development --compile

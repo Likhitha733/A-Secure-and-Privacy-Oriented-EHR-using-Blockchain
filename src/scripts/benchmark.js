@@ -1,6 +1,6 @@
 // Measures transaction latency and gas on a local Ganache chain, and compares
 // storing the full record on chain (`record`) with storing only a CID and hash (`RecordRef`).
-// Run: truffle exec scripts/benchmark.js --network development
+// Run: truffle exec scripts/benchmark.js --network development --compile
 const Record = artifacts.require("record");
 const RecordRef = artifacts.require("RecordRef");
 
