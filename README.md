@@ -71,3 +71,7 @@ Open http://localhost:3000 and connect MetaMask to the Ganache network.
 ## 👤 Author
 
 **Sai Likhitha Bollu**, [GitHub @Likhitha733](https://github.com/Likhitha733)
+
+## 📝 License
+
+MIT. See [LICENSE](LICENSE).
