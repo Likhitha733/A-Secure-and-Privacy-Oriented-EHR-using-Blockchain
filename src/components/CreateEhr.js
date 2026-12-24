@@ -92,7 +92,6 @@ const CreateEhr = () => {
       console.log(res.data.IpfsHash);
       alert("file uploaded successfully with " + res.data.IpfsHash);
       console.log(cid);
-      console.log(formData.doctorPrivateKey);
 
 
       // Remaining code for EHR creation
@@ -286,7 +285,8 @@ const CreateEhr = () => {
               Doctor Private Key:
             </label>
             <input
-              type="text"
+              type="password"
+              autoComplete="off"
               id="doctorPrivateKey"
               name="doctorPrivateKey"
               value={formData.doctorPrivateKey}
